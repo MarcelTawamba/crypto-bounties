@@ -27,8 +27,8 @@ contract BountyManager {
     /// @notice Create a bounty with a description
     /// @param _description Description of the task
     function createBounty(string memory _description) external returns (uint256) {
-        bountyCount++;
-        bounties[bountyCount] = Bounty({
+        uint256 bountyId = bountyCount;
+        bounties[bountyId] = Bounty({
             creator: msg.sender,
             description: _description,
             reward: 0,
@@ -36,9 +36,10 @@ contract BountyManager {
             isCompleted: false,
             assignee: address(0)
         });
+        bountyCount++;
 
-        emit BountyCreated(bountyCount, msg.sender, 0, _description);
-        return bountyCount;
+        emit BountyCreated(bountyId, msg.sender, 0, _description);
+        return bountyId;
     }
 
     /// @notice Fund a bounty by sending ETH
